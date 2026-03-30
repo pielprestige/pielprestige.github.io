@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piel Prestige – Innovando en la Estética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f7f5;
+    --light-grey: #e8e5e0;
+    --mid-grey: #b0aca5;
+    --dark-grey: #6b6560;
+    --charcoal: #2c2926;
+    --accent: #9a8f84;
+    --gold: #c9b99a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5vw;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-grey);
+    transition: padding .3s;
+  }
+  nav .logo-wrap img { height: 48px; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--dark-grey); text-decoration: none;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--charcoal); }
+  .nav-cta {
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    padding: .55rem 1.6rem; border: 1px solid var(--charcoal);
+    color: var(--charcoal); text-decoration: none;
+    transition: background .25s, color .25s;
+  }
+  .nav-cta:hover { background: var(--charcoal); color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, #faf9f7 0%, #f0ede8 60%, #e8e3dc 100%);
+    position: relative; overflow: hidden;
+    padding: 8rem 5vw 4rem;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,185,154,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -10%; left: -5%;
+    width: 40vw; height: 40vw; max-width: 500px; max-height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(154,143,132,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { text-align: center; position: relative; z-index: 1; }
+  .hero-tagline {
+    font-size: .68rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.6rem;
+    animation: fadeUp .9s ease both;
+  }
+  .hero-logo {
+    width: min(420px, 80vw); margin-bottom: 2rem;
+    animation: fadeUp 1s .15s ease both;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    font-weight: 300; font-style: italic;
+    color: var(--dark-grey); max-width: 520px; margin: 0 auto 3rem;
+    line-height: 1.7;
+    animation: fadeUp 1s .3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s .45s ease both;
+  }
+  .btn-primary {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    padding: .9rem 2.4rem; background: var(--charcoal);
+    color: var(--white); text-decoration: none;
+    transition: background .25s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--dark-grey); transform: translateY(-2px); }
+  .btn-outline {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    padding: .9rem 2.4rem; border: 1px solid var(--charcoal);
+    color: var(--charcoal); text-decoration: none;
+    transition: background .25s, color .25s, transform .2s;
+  }
+  .btn-outline:hover { background: var(--charcoal); color: var(--white); transform: translateY(-2px); }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    font-size: .6rem; letter-spacing: .25em; text-transform: uppercase; color: var(--mid-grey);
+    animation: fadeIn 1.5s 1s ease both;
+  }
+  .scroll-hint span { width: 1px; height: 50px; background: var(--mid-grey); animation: scrollLine 2s 1.5s ease infinite; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 5vw; }
+  .section-label {
+    font-size: .65rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; line-height: 1.2; color: var(--charcoal);
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .divider {
+    width: 48px; height: 1px; background: var(--gold); margin: 1.8rem 0;
+  }
+
+  /* ── INTRO BAND ── */
+  #intro {
+    background: var(--charcoal); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 5rem 5vw;
+  }
+  #intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+    font-weight: 300; font-style: italic; max-width: 700px; line-height: 1.7;
+    color: rgba(255,255,255,.85);
+  }
+  #intro p strong { font-style: normal; color: var(--gold); font-weight: 400; }
+
+  /* ── PRODUCTS ── */
+  #productos { background: var(--off-white); }
+  .products-header { max-width: 600px; margin-bottom: 4rem; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--white);
+    padding: 2.8rem 2.2rem;
+    position: relative; overflow: hidden;
+    transition: transform .3s;
+    cursor: default;
+  }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-num {
+    font-size: .62rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--mid-grey); margin-bottom: 1.2rem;
+  }
+  .product-icon {
+    font-size: 2rem; margin-bottom: 1.2rem; display: block;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 400; margin-bottom: .7rem;
+    color: var(--charcoal);
+  }
+  .product-desc {
+    font-size: .8rem; line-height: 1.75; color: var(--dark-grey);
+    font-weight: 300;
+  }
+
+  /* ── WHY US ── */
+  #nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  @media (max-width: 768px) { #nosotros { grid-template-columns: 1fr; gap: 3rem; } }
+  .nosotros-text p {
+    font-size: .88rem; line-height: 1.9; color: var(--dark-grey);
+    font-weight: 300; margin-bottom: 1.2rem;
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+  .stat-box {
+    background: var(--off-white); padding: 2.2rem 1.8rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--charcoal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--mid-grey); margin-top: .5rem;
+  }
+
+  /* ── CONTACT ── */
+  #contacto { background: var(--charcoal); color: var(--white); }
+  #contacto .section-title { color: var(--white); }
+  #contacto .section-label { color: var(--gold); }
+  #contacto .divider { background: var(--gold); opacity: .5; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem; margin-top: 4rem; align-items: start;
+  }
+  @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 3rem; } }
+  .contact-info-item {
+    display: flex; gap: 1.2rem; margin-bottom: 2rem; align-items: flex-start;
+  }
+  .contact-info-item .ci-icon {
+    width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.15);
+    display: grid; place-items: center; flex-shrink: 0; font-size: 1rem;
+  }
+  .ci-text strong {
+    display: block; font-size: .65rem; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: .3rem;
+  }
+  .ci-text span, .ci-text a {
+    font-size: .85rem; color: rgba(255,255,255,.7);
+    text-decoration: none; font-weight: 300;
+    transition: color .2s;
+  }
+  .ci-text a:hover { color: var(--gold); }
+  .social-row { display: flex; gap: 1rem; margin-top: 2.5rem; }
+  .social-btn {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .65rem 1.3rem; border: 1px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.7); text-decoration: none;
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    transition: border-color .2s, color .2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  /* Contact Form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    padding: 1rem 1.2rem; color: var(--white);
+    font-family: 'Raleway', sans-serif; font-size: .85rem; font-weight: 300;
+    resize: none; outline: none;
+    transition: border-color .2s;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder {
+    color: rgba(255,255,255,.3); font-size: .8rem; letter-spacing: .05em;
+  }
+  .contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--gold);
+  }
+  .contact-form textarea { min-height: 130px; }
+  .contact-form button {
+    font-family: 'Raleway', sans-serif;
+    font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    padding: 1rem; background: var(--gold); color: var(--charcoal);
+    border: none; cursor: pointer;
+    transition: opacity .2s, transform .2s;
+  }
+  .contact-form button:hover { opacity: .85; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1a1815; padding: 2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer img { height: 30px; opacity: .6; }
+  footer p {
+    font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+    color: rgba(255,255,255,.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes scrollLine {
+    0%   { transform: scaleY(0); transform-origin: top; }
+    50%  { transform: scaleY(1); transform-origin: top; }
+    51%  { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── REVEAL ON SCROLL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── GALLERY ── */
+  #galeria { background: var(--white); }
+  .gallery-header { max-width: 600px; margin-bottom: 3.5rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 260px 260px;
+    gap: 6px;
+  }
+  .gallery-item {
+    overflow: hidden; position: relative; background: var(--light-grey);
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+  .gallery-item:nth-child(2) { grid-column: span 4; }
+  .gallery-item:nth-child(3) { grid-column: span 3; }
+  .gallery-item:nth-child(4) { grid-column: span 3; }
+  .gallery-item:nth-child(5) { grid-column: span 4; }
+  .gallery-item:nth-child(6) { grid-column: span 5; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s ease;
+    display: block;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: .6rem;
+    background: linear-gradient(135deg, var(--off-white) 0%, var(--light-grey) 100%);
+  }
+  .gallery-placeholder .ph-icon { font-size: 1.8rem; opacity: .4; }
+  .gallery-placeholder .ph-label {
+    font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+  .gallery-placeholder .ph-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--accent); opacity: .6;
+  }
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(28,24,21,.95); align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 88vh; object-fit: contain;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  }
+  .lb-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-size: 1.8rem; color: rgba(255,255,255,.6);
+    cursor: pointer; background: none; border: none;
+    transition: color .2s;
+  }
+  .lb-close:hover { color: var(--gold); }
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: 1.4rem; color: rgba(255,255,255,.5);
+    background: none; border: none; cursor: pointer;
+    padding: 1rem; transition: color .2s;
+  }
+  .lb-nav:hover { color: var(--gold); }
+  .lb-prev { left: 1rem; }
+  .lb-next { right: 1rem; }
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; height: 180px; }
+    .gallery-item:nth-child(1) { grid-column: span 2; height: 220px; }
+  }
+
+  /* ── MOBILE NAV ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .nav-cta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-wrap" href="#hero">
+    <img src="LOGO.jpg" alt="Piel Prestige">
+  </a>
+  <ul>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Consultar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-tagline">Equipos de Aparatología Estética</p>
+    <img class="hero-logo" src="LOGO.jpg" alt="Piel Prestige – Innovando en la Estética">
+    <p class="hero-sub">Tecnología de vanguardia para médicos y centros spa que buscan resultados excepcionales.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Ver Equipos</a>
+      <a href="#contacto" class="btn-outline">Solicitar Asesoría</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span></span>
+    Scroll
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<div id="intro">
+  <p>"Llevamos la <strong>innovación estética</strong> a los profesionales que transforman la confianza de sus pacientes."</p>
+</div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="products-header reveal">
+    <p class="section-label">Nuestros Equipos</p>
+    <h2 class="section-title">Tecnología que <em>transforma</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:.85rem;color:var(--dark-grey);line-height:1.8;font-weight:300;">
+      Comercializamos equipos de aparatología estética de alta gama, seleccionados para el exigente estándar de clínicas médicas y spa de primer nivel.
+    </p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <p class="product-num">01</p>
+      <span class="product-icon">⚡</span>
+      <h3 class="product-name">Radiofrecuencia</h3>
+      <p class="product-desc">Reafirmación cutánea y remodelación corporal mediante energía térmica controlada de última generación.</p>
+    </div>
+    <div class="product-card reveal">
+      <p class="product-num">02</p>
+      <span class="product-icon">💎</span>
+      <h3 class="product-name">Láser Estético</h3>
+      <p class="product-desc">Tratamientos de depilación, rejuvenecimiento y pigmentación con tecnología láser de precisión médica.</p>
+    </div>
+    <div class="product-card reveal">
+      <p class="product-num">03</p>
+      <span class="product-icon">〰️</span>
+      <h3 class="product-name">Ultrasonido Focalizado</h3>
+      <p class="product-desc">HIFU de alta intensidad para lifting no invasivo y reducción de grasa localizada con resultados visibles.</p>
+    </div>
+    <div class="product-card reveal">
+      <p class="product-num">04</p>
+      <span class="product-icon">✦</span>
+      <h3 class="product-name">Criolipólisis</h3>
+      <p class="product-desc">Eliminación definitiva de adiposidades localizadas mediante frío controlado, sin cirugía ni tiempo de recuperación.</p>
+    </div>
+    <div class="product-card reveal">
+      <p class="product-num">05</p>
+      <span class="product-icon">◎</span>
+      <h3 class="product-name">Microdermoabrasión</h3>
+      <p class="product-desc">Renovación celular profunda para piel uniforme, luminosa y rejuvenecida, ideal para uso clínico intensivo.</p>
+    </div>
+    <div class="product-card reveal">
+      <p class="product-num">06</p>
+      <span class="product-icon">🔬</span>
+      <h3 class="product-name">Equipos Multiprocedimiento</h3>
+      <p class="product-desc">Plataformas combinadas que integran múltiples tecnologías en un solo equipo para máxima versatilidad clínica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="nosotros-text reveal">
+    <p class="section-label">Por qué elegirnos</p>
+    <h2 class="section-title">Experiencia <em>y confianza</em></h2>
+    <div class="divider"></div>
+    <p>En Piel Prestige somos especialistas en aparatología estética de alto rendimiento. Trabajamos directamente con médicos, dermatólogos y centros spa que demandan lo mejor del mercado.</p>
+    <p>Ofrecemos asesoría personalizada para que cada profesional encuentre el equipo ideal según sus necesidades clínicas y expectativas de resultado. Respaldamos cada venta con capacitación técnica y soporte post-venta.</p>
+    <p>Nuestros equipos cumplen con los más altos estándares de seguridad y eficacia, seleccionados de fabricantes reconocidos a nivel internacional.</p>
+    <a href="#contacto" class="btn-primary" style="display:inline-block;margin-top:2rem;">Hablar con un asesor</a>
+  </div>
+  <div class="stats-grid reveal">
+    <div class="stat-box">
+      <p class="stat-num">100+</p>
+      <p class="stat-label">Clientes activos</p>
+    </div>
+    <div class="stat-box">
+      <p class="stat-num">20+</p>
+      <p class="stat-label">Equipos disponibles</p>
+    </div>
+    <div class="stat-box">
+      <p class="stat-num">5★</p>
+      <p class="stat-label">Calificación</p>
+    </div>
+    <div class="stat-box">
+      <p class="stat-num">∞</p>
+      <p class="stat-label">Soporte continuo</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="gallery-header reveal">
+    <p class="section-label">Nuestros Equipos</p>
+    <h2 class="section-title">Galería <em>visual</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:.85rem;color:var(--dark-grey);line-height:1.8;font-weight:300;">
+      Conoce nuestros equipos de cerca. Reemplaza cada imagen con las fotos de tus productos.
+    </p>
+  </div>
+  <div class="gallery-grid reveal">
+
+    <!-- FOTO 1 → reemplaza src="fotos/foto1.jpg" -->
+    <div class="gallery-item" onclick="openLightbox(0)">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">📷</span>
+        <span class="ph-num">foto1.jpg</span>
+        <span class="ph-label">Imagen principal</span>
+      </div>
+    </div>
+
+    <!-- FOTO 2 → reemplaza src="fotos/foto2.jpg" -->
+    <div class="gallery-item" onclick="openLightbox(1)">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">📷</span>
+        <span class="ph-num">foto2.jpg</span>
+        <span class="ph-label">Equipo 02</span>
+      </div>
+    </div>
+
+    <!-- FOTO 3 → reemplaza src="fotos/foto3.jpg" -->
+    <div class="gallery-item" onclick="openLightbox(2)">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">📷</span>
+        <span class="ph-num">foto3.jpg</span>
+        <span class="ph-label">Equipo 03</span>
+      </div>
+    </div>
+
+    <!-- FOTO 4 → reemplaza src="fotos/foto4.jpg" -->
+    <div class="gallery-item" onclick="openLightbox(3)">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">📷</span>
+        <span class="ph-num">foto4.jpg</span>
+        <span class="ph-label">Equipo 04</span>
+      </div>
+    </div>
+
+    <!-- FOTO 5 → reemplaza src="fotos/foto5.jpg" -->
+    <div class="gallery-item" onclick="openLightbox(4)">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">📷</span>
+        <span class="ph-num">foto5.jpg</span>
+        <span class="ph-label">Equipo 05</span>
+      </div>
+    </div>
+
+    <!-- FOTO 6 → reemplaza src="fotos/foto6.jpg" -->
+    <div class="gallery-item" onclick="openLightbox(5)">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">📷</span>
+        <span class="ph-num">foto6.jpg</span>
+        <span class="ph-label">Equipo 06</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-nav lb-prev" onclick="changePhoto(-1);event.stopPropagation()">‹</button>
+  <img id="lb-img" src="" alt="Equipo Piel Prestige">
+  <button class="lb-nav lb-next" onclick="changePhoto(1);event.stopPropagation()">›</button>
+</div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="reveal">
+    <p class="section-label">Estamos aquí</p>
+    <h2 class="section-title">Contáctanos</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text">
+          <strong>Dirección</strong>
+          <span>Cedros 415 y Av. Cueva Tamariz<br>(al lado de Fybeca) · Guayaquil</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-text">
+          <strong>Email</strong>
+          <a href="/cdn-cgi/l/email-protection#34535d5b42555a5a5574445d515844465147405d53511a575b59"><span class="__cf_email__" data-cfemail="a6c1cfc9d0c7c8c8c7e6d6cfc3cad6d4c3d5d2cfc1c388c5c9cb">[email&#160;protected]</span></a>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">🕐</div>
+        <div class="ci-text">
+          <strong>Atención</strong>
+          <span>Lunes a Viernes · 9:00 – 18:00</span>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="https://instagram.com/pielprestige" target="_blank" class="social-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @pielprestige
+        </a>
+        <a href="https://facebook.com/PielPrestige" target="_blank" class="social-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          PielPrestige
+        </a>
+      </div>
+    </div>
+    <div class="reveal">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Nombre completo" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <input type="text" placeholder="Teléfono (opcional)">
+        <textarea placeholder="¿En qué podemos ayudarte?"></textarea>
+        <button type="submit">Enviar mensaje →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="LOGO.jpg" alt="Piel Prestige">
+  <p>© 2025 Piel Prestige · Todos los derechos reservados</p>
+  <p>Guayaquil, Ecuador</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Gallery & Lightbox
+  // ── AQUÍ van las rutas de tus fotos ──────────────────────────────
+  const galleryPhotos = [
+    'fotos/foto1.jpg',
+    'fotos/foto2.jpg',
+    'fotos/foto3.jpg',
+    'fotos/foto4.jpg',
+    'fotos/foto5.jpg',
+    'fotos/foto6.jpg',
+  ];
+  // ─────────────────────────────────────────────────────────────────
+
+  let currentPhoto = 0;
+
+  // Render images into gallery items when photos exist
+  document.querySelectorAll('.gallery-item').forEach((item, i) => {
+    const src = galleryPhotos[i];
+    if (src) {
+      item.innerHTML = `<img src="${src}" alt="Piel Prestige equipo ${i+1}">`;
+    }
+  });
+
+  function openLightbox(index) {
+    currentPhoto = index;
+    const src = galleryPhotos[index];
+    if (!src) return;
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lb-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  }
+  function changePhoto(dir) {
+    currentPhoto = (currentPhoto + dir + galleryPhotos.length) % galleryPhotos.length;
+    document.getElementById('lb-img').src = galleryPhotos[currentPhoto];
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    if (e.key === 'ArrowRight') changePhoto(1);
+    if (e.key === 'ArrowLeft') changePhoto(-1);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✓ Mensaje enviado';
+    btn.style.background = '#6b6560';
+    setTimeout(() => {
+      btn.textContent = 'Enviar mensaje →';
+      btn.style.background = '';
+      e.t
